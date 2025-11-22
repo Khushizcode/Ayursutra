@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Ayurvedic Therapy Progress Dashboard</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      background-image: url('https://img.freepik.com/premium-photo/ayurveda-india-symbol-indian-background-theme_1279562-530.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .sidebar {
+      width: 220px;
+      background-color: rgba(46, 125, 50, 0.95);
+      color: white;
+      padding: 20px;
+      height: 100vh;
+    }
+    .main {
+      flex-grow: 1;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.9);
+      border-left: 1px solid #ccc;
+      min-width: 600px;
+    }
+    h1 {
+      margin-top: 0;
+    }
+    .dropdown {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    label {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    select {
+      padding: 7px 12px;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: 1px solid #388e3c;
+      cursor: pointer;
+    }
+    canvas {
+      display: block;
+      margin: 0 auto;
+      border-radius: 5px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 500px;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #bbb;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #c8e6c9;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>🌿 Ayurveda Dashboard</h2>
+    <p>Office Panel</p>
+  </div>
+
+  <div class="main">
+    <h1>Therapy Progress Dashboard</h1>
+
+    <div class="dropdown">
+      <label for="therapySelect">Select Therapy:</label>
+      <select id="therapySelect">
+        <option value="panchkarma">Panchkarma</option>
+        <option value="abhyanga">Abhyanga</option>
+        <option value="shirodhara">Shirodhara</option>
+        <option value="basti">Basti</option>
+        <option value="nasya">Nasya</option>
+      </select>
+
+      <label for="userSelect">Select User:</label>
+      <select id="userSelect">
+        <option value="user1">Sunita Sharma</option>
+        <option value="user2">Rahul Gupta</option>
+        <option value="user3">Priya Ghosh</option>
+      </select>
+    </div>
+
+    <canvas id="barChart" width="700" height="400"></canvas>
+
+    <table id="progressTable">
+      <thead>
+        <tr>
+          <th>Session</th>
+          <th>Progress (%)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    const progressColors = [
+      '#4caf50', '#ff9800', '#2196f3', '#e91e63', '#9c27b0'
+    ];
+
+    const progressData = {
+      panchkarma: {
+        user1: [20, 35, 50, 75, 90],
+        user2: [25, 40, 55, 65, 78],
+        user3: [10, 30, 45, 60, 80]
+      },
+      abhyanga: {
+        user1: [15, 30, 50, 70, 85],
+        user2: [18, 25, 50, 65, 75],
+        user3: [20, 33, 43, 63, 70]
+      },
+      shirodhara: {
+        user1: [20, 45, 60, 85, 90],
+        user2: [21, 50, 67, 78, 88],
+        user3: [15, 40, 58, 73, 80]
+      },
+      basti: {
+        user1: [18, 33, 55, 70, 77],
+        user2: [23, 35, 53, 68, 75],
+        user3: [20, 32, 50, 72, 80]
+      },
+      nasya: {
+        user1: [22, 37, 52, 68, 82],
+        user2: [19, 34, 48, 63, 78],
+        user3: [18, 31, 47, 61, 77]
+      }
+    };
+
+    const sessions = ['Session 1', 'Session 2', 'Session 3', 'Session 4', 'Session 5'];
+
+    const ctx = document.getElementById('barChart').getContext('2d');
+
+    let barChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: sessions,
+        datasets: [{
+          label: '',
+          data: [],
+          backgroundColor: []
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            title: {
+              display: true,
+              text: 'Progress (%)'
+            }
+          },
+          x: {
+            title: {
+              display: true,
+              text: 'Sessions'
+            }
+          }
+        },
+        plugins: {
+          legend: { display: false }
+        }
+      }
+    });
+
+    function updateDashboard() {
+      const therapy = document.getElementById('therapySelect').value;
+      const user = document.getElementById('userSelect').value;
+      const progress = progressData[therapy][user];
+
+      // Assign colors to each bar/session
+      const barColors = progressColors.slice(0, progress.length);
+
+      barChart.data.datasets[0].data = progress;
+      barChart.data.datasets[0].backgroundColor = barColors;
+      barChart.data.datasets[0].label = `${therapy.charAt(0).toUpperCase() + therapy.slice(1)} - ${user}`;
+      barChart.options.indexAxis = 'x'; // Vertical bars
+      barChart.update();
+
+      const tbody = document.querySelector('#progressTable tbody');
+      tbody.innerHTML = '';
+      progress.forEach((val, i) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `<td>${sessions[i]}</td><td>${val}</td>`;
+        tbody.appendChild(row);
+      });
+    }
+
+    document.getElementById('therapySelect').addEventListener('change', updateDashboard);
+    document.getElementById('userSelect').addEventListener('change', updateDashboard);
+
+    window.onload = updateDashboard;
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>User Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; }
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9fcf8;
+      color: #184f36;
+      min-height: 100vh;
+    }
+    .navbar {
+      background-color: #278a4f;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nav-left .beneficiary-label {
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      font-size: 1.2rem;
+    }
+    .nav-searches {
+      display: flex;
+      gap: 12px;
+      flex-grow: 1;
+      max-width: 600px;
+      align-items: center;
+    }
+    .nav-searches select {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+      background-color: #f7fafc;
+      min-width: 260px;
+    }
+    .nav-searches select:focus {
+      box-shadow: 0 0 10px rgba(39,138,79,0.7);
+      border: 1.5px solid #1e7935;
+    }
+    #therapyDesc {
+      color: #173829;
+      background: #e2ddb6;
+      padding: 10px 22px;
+      border-radius: 9px;
+      font-size: 1.04rem;
+      margin-left: 12px;
+      display: none;
+    }
+    .nav-searches input[type="text"] {
+      flex: 1;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+    }
+    .nav-searches input[type="text"]:focus {
+      box-shadow: 0 0 10px rgba(39,138,79,0.7);
+      border: 1.5px solid #1e7935;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .button-progress {
+      background-color: #1e7935;
+      border: none;
+      padding: 10px 22px;
+      font-weight: 600;
+      border-radius: 7px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.25s ease-in-out;
+    }
+    .button-progress:hover {
+      background-color: #166222;
+    }
+    .bell-icon {
+      font-size: 1.6rem;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s ease-in-out;
+    }
+    .bell-icon:hover,
+    .bell-icon:focus {
+      color: #b0d99b;
+      outline: none;
+    }
+    .main-content {
+      max-width: 960px;
+      margin: 24px auto 40px auto;
+      padding: 0 16px;
+    }
+    .therapy-centres-section h2 {
+      font-weight: 700;
+      font-size: 1.9rem;
+      color: #229940;
+      margin-bottom: 18px;
+    }
+    .centre-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .centre-div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f2f7f0;
+      border-radius: 12px;
+      border: 1px solid #a4c89d;
+      padding: 20px 24px;
+      box-shadow: 0 1px 10px rgba(16, 52, 23, 0.08);
+      margin-bottom: 24px;
+    }
+    .centre-info {
+      max-width: 75%;
+    }
+    .centre-div h3 {
+      margin: 0 0 10px 0;
+      color: #1e5139;
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+    .centre-div p {
+      margin: 6px 0;
+      font-size: 1rem;
+      color: #145027;
+    }
+    .centre-div strong {
+      color: #1c4d16;
+    }
+    .contact-btn {
+      background-color: #278a4f;
+      border: none;
+      padding: 10px 20px;
+      font-weight: 600;
+      border-radius: 7px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.25s ease-in-out;
+      min-width: 110px;
+    }
+    .contact-btn:hover {
+      background-color: #166222;
+    }
+    @media (max-width: 720px) {
+      .nav-searches {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .centre-div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      #therapyDesc {
+        margin: 12px 0 0 0;
+      }
+    }
+    a {
+      text-decoration: none;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-left">
+        <span class="beneficiary-label">USER</span>
+      </div>
+      <div class="nav-searches">
+        <select id="therapyDropdown" aria-label="Select Therapy">
+          <option value="">Search for Therapies...</option>
+          <option value="panchkarma">Panchkarma (detoxification)</option>
+          <option value="abhyanga">Abhyanga (oil massage)</option>
+          <option value="shirodhara">Shirodhara (forehead oil treatment)</option>
+          <option value="basti">Basti (herbal enemas)</option>
+          <option value="nasya">Nasya (nasal treatment)</option>
+        </select>
+        <span id="therapyDesc"></span>
+        <input type="text" id="centreSearch" placeholder="Search Therapy Centres Near Me..." oninput="filterCentres()" aria-label="Search Therapy Centres Near Me" />
+      </div>
+      <div class="nav-right">
+       <button class="button-progress"><a href="progress.html">Progress</a></button>
+        <div class="bell-icon" title="Reminders" tabindex="0" role="button" aria-label="View Reminders">🔔</div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section class="therapy-centres-section">
+      <h2>Therapy Centres</h2>
+      <div id="centreList" class="centre-list"></div>
+    </section>
+  </main>
+
+  <script>
+    // Therapy dropdown brief descriptions
+    const therapyInfo = {
+      panchkarma: "Panchkarma is a cornerstone of Ayurvedic treatment, involving five steps to cleanse and rejuvenate both mind and body.",
+      abhyanga: "Abhyanga is a full-body massage using warm oil that nourishes tissues and promotes deep relaxation.",
+      shirodhara: "Shirodhara: A continuous stream of medicated oil is poured on the forehead, relieving stress and calming the mind.",
+      basti: "Basti therapy uses medicated enemas to remove toxins, especially effective for Vata imbalances.",
+      nasya: "Nasya involves administering medicated oils or liquids into the nasal passages to purify the head and neck."
+    };
+
+    // Major therapy centres in India
+    const centres = [
+      {
+        name: "Kottakkal Arya Vaidya Sala, Kerala",
+        availability: "Therapists available daily, Bookings essential",
+        timing: "7:30 AM - 7:30 PM",
+        cost: "₹6,000 - ₹30,000 per package",
+        location: "Kottakkal, Kerala"
+      },
+      {
+        name: "Somatheeram Ayurveda Village, Kovalam",
+        availability: "Open all week, multiple package options",
+        timing: "8:00 AM - 8:00 PM",
+        cost: "₹12,000 - ₹35,000 per package",
+        location: "Kovalam, Kerala"
+      },
+      {
+        name: "Ananda in the Himalayas, Uttarakhand",
+        availability: "Appointments only, advance booking required",
+        timing: "9:00 AM - 8:00 PM",
+        cost: "₹28,000 - ₹65,000 per program",
+        location: "Narendranagar, Uttarakhand"
+      },
+      {
+        name: "Birla Ayurveda Wellness Centre, Mumbai",
+        availability: "Therapists available all working days",
+        timing: "8:30 AM - 8:30 PM",
+        cost: "₹6,500 - ₹20,000 per cycle",
+        location: "Mumbai, Maharashtra"
+      },
+      {
+        name: "The Ayurveda Healing Centre, Bengaluru",
+        availability: "Mon-Sat, advance appointments recommended",
+        timing: "7:00 AM - 7:00 PM",
+        cost: "₹7,000 - ₹22,000 per cycle",
+        location: "Bengaluru, Karnataka"
+      },
+      {
+        name: "Kerala Ayurveda Clinic, Delhi",
+        availability: "Therapists accessible daily with pre-booking",
+        timing: "9:00 AM - 7:00 PM",
+        cost: "₹8,000 - ₹18,500 per therapy plan",
+        location: "New Delhi"
+      },
+      {
+        name: "AyurUniverse Ayurveda Centre, Hyderabad",
+        availability: "All therapies by appointment",
+        timing: "8:00 AM - 7:00 PM",
+        cost: "₹8,500 - ₹19,000 per treatment",
+        location: "Hyderabad, Telangana"
+      },
+      {
+        name: "Vaidyagrama Healing Village, Coimbatore",
+        availability: "Residential stay programs only",
+        timing: "6:30 AM - 6:30 PM",
+        cost: "₹18,000 - ₹40,000 per course",
+        location: "Coimbatore, Tamil Nadu"
+      },
+      {
+        name: "Jiva Ayurveda Clinic & Panchakarma Center",
+        availability: "Daily, prior appointment required",
+        timing: "8:00 AM - 7:30 PM",
+        cost: "₹9,000 - ₹25,000 per package",
+        location: "Faridabad, Haryana"
+      },
+      {
+        name: "SDM Ayurveda Hospital, Udupi",
+        availability: "Therapists available all days except Sunday",
+        timing: "7:30 AM - 5:30 PM",
+        cost: "₹7,000 - ₹15,000 per cycle",
+        location: "Udupi, Karnataka"
+      }
+    ];
+
+    document.getElementById('therapyDropdown').addEventListener('change', function () {
+      const key = this.value;
+      const descSpan = document.getElementById('therapyDesc');
+      if (therapyInfo[key]) {
+        descSpan.textContent = therapyInfo[key];
+        descSpan.style.display = 'inline-block';
+      } else {
+        descSpan.style.display = 'none';
+      }
+    });
+
+    function filterCentres() {
+      const input = document.getElementById("centreSearch").value.trim().toLowerCase();
+      const container = document.getElementById("centreList");
+      container.innerHTML = "";
+      const filtered = centres.filter(
+        c =>
+          c.name.toLowerCase().includes(input) ||
+          c.location.toLowerCase().includes(input)
+      );
+      if (filtered.length === 0) {
+        container.innerHTML = "<p>No therapy centres found.</p>";
+        return;
+      }
+      filtered.forEach(({ name, availability, timing, cost, location }) => {
+        const div = document.createElement("div");
+        div.className = "centre-div";
+        const contactBtn = document.createElement("button");
+        contactBtn.textContent = "Contact Us";
+        contactBtn.className = "contact-btn";
+        contactBtn.onclick = () => alert("Notification sent");
+        div.innerHTML = `
+          <div class="centre-info">
+            <h3>${name}</h3>
+            <p><strong>Location:</strong> ${location}</p>
+            <p><strong>${availability}</strong></p>
+            <p>${timing}</p>
+            <p><strong>Approx. Cost:</strong> ${cost}</p>
+          </div>
+        `;
+        div.appendChild(contactBtn);
+        container.appendChild(div);
+      });
+    }
+    function showProgressAlert() {
+      alert("Progress feature is under development.");
+    }
+    window.onload = () => {
+      filterCentres();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ayursutra.in</title>
+    <style>
+        html {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0)),
+                url('https://img.freepik.com/premium-photo/ayurveda-india-background_1279562-8294.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        @media (max-width: 768px) {
+            html {
+                background-image:
+                    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.4)),
+                    url('https://muppra.com/wp-content/uploads/2020/12/vertical1.jpg.webp');
+                background-attachment: scroll;
+                background-position: center top;
+            }
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px 0;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(90deg, #228B22, #2e9e2e);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 100px);
+        }
+
+        .card {
+            background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.493));
+            padding: 35px 25px;
+            border-radius: 12px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            min-width: 320px;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #228B22;
+            margin-bottom: 25px;
+        }
+
+        .language-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .language-buttons button {
+            background: #228B22;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: background 0.3s, transform 0.12s;
+            margin: 5px;
+        }
+
+        .language-buttons button:hover {
+            background: #1a701a;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>🌿 AyurSutra</h1>
+    </header>
+    <div class="container">
+        <div class="card">
+            <h2>Select Language</h2>
+            <div class="language-buttons">
+                <button data-lang="en">English</button>
+                <button data-lang="hi">हिन्दी</button>
+                <button data-lang="ta">தமிழ்</button>
+                <button data-lang="te">తెలుగు</button>
+                <button data-lang="kn">ಕನ್ನಡ</button>
+                <button data-lang="bn">বাংলা</button>
+                <button data-lang="mr">मराठी</button>
+            </div>
+        </div>
+    </div>
+   <script>
+    const links = {
+        en: 'Ayursutra-English.html',
+        hi: 'Ayursutra-hindi.html',
+        ta: 'Ayursutra-tamil.html',
+        te: 'Ayursutra-telegu.html',
+        kn: 'Ayursutra-kannad.html',
+        bn: 'Ayursutra-bangali.html',
+        mr: 'Ayursutra-marathi.html',
+    };
+
+    document.querySelectorAll('.language-buttons button').forEach(button => {
+        button.addEventListener('click', function () {
+            const lang = this.getAttribute('data-lang');
+            window.location.href = links[lang] || 'Ayursutra-English.html';  // fallback to English
+        });
+    });
+</script>
+
+</body>
+
+</html>

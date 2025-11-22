@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>आयुसूत्र/होम</title>
+  <style>
+        body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f7f7f7;
+      color: #333;
+    }
+    header {
+      background: #278a4f;
+      color: #fff;
+      border-bottom: 3px solid beige;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 10vh;
+      padding: 10px 30px;
+      gap: 30px;
+    }
+    .logo {
+      color: white;
+      font-size: 6vh;
+      letter-spacing: 1px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    form#search-form {
+      display: flex;
+      /* align-items: center; */
+      gap: 10px;
+      min-width: 330px;
+      flex: 1;
+      margin-left: 13vw;
+    }
+    select#therapy-select {
+      padding: 6px 12px;
+      border-radius: 3px;
+      border: none;
+      font-size: 16px;
+      min-width: 200px;
+      
+    }
+    button.search-btn {
+      background: #faa728;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 3px;
+      cursor: pointer;
+      color: #fff;
+      font-size: 18px;
+    }
+    .auth-buttons {
+      display: flex;
+      align-items: center;
+      margin-right: 25vw;
+      gap: 10px;
+      height: 100%;
+    }
+    .auth-buttons a {
+      background: #faa728;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      padding: 8px 17px;
+      text-decoration: none;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .auth-buttons a:hover {
+      background: #b27e02;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      background: #029665;
+      padding: 10px 0;
+      font-size: 18px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover {
+      color: #e2ddb6;
+    }
+    #search-result {
+      max-width: 400px;
+      margin: 13px auto 15px auto;
+      padding: 12px 20px;
+      background:#faa628dc;
+      border-radius: 8px;
+      font-size: 16px;
+      color: rgb(0, 0, 0);
+      box-shadow: 0 3px 8px #aaa;
+      display: none;
+      text-align: center;
+    }
+    .hero {
+      background: #fff;
+      padding: 20px 30px;
+    }
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .hero-content img {
+      width: 220px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px #bbb;
+    }
+    .hero-text {
+      flex: 1;
+      padding: 0 32px;
+      text-align: center;
+    }
+    .hero-text h1 {
+      font-size: 34px;
+      color: #b27e02;
+    }
+    .hero-text p {
+      font-size: 17px;
+      line-height: 1.7;
+    }
+    .herbs-img {
+      width: 160px;
+      border-radius: 50%;
+    }
+    .quote-section {
+      background: #029665e3;
+      padding: 25px 30px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      justify-content: space-between;
+      min-height: 120px;
+    }
+    .quote-section blockquote {
+      font-size: 19px;
+      font-style: italic;
+      color: black;
+      margin: 0;
+      flex: 1;
+    }
+    .appointment-btn {
+      background: #faa728;
+      color: #fff;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 4px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #888;
+      transition: background 0.2s;
+    }
+    .appointment-btn:hover {
+      background: #b27e02;
+    }
+    .services {
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      padding: 40px 0;
+      background: #fff;
+    }
+    .service-card {
+      width: 270px;
+      background: #e2ddb6;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px #ccc;
+      padding: 30px 18px 24px 18px;
+      text-align: center;
+    }
+    .service-card img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      box-shadow: 0 4px 8px #aaa;
+      margin-bottom: 15px;
+    }
+    .service-card h3 {
+      margin-top: 0;
+      color: #029665;
+      font-size: 23px;
+    }
+    .service-card p {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .service-card button {
+      background: #faa728;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+    .service-card button:hover {
+      background: #b27e02;
+    }
+    footer {
+      background: #029665;
+      color: #eee;
+      padding: 34px 30px 18px 30px;
+      font-size: 16px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: space-between;
+      gap: 60px;
+      margin-bottom: 18px;
+    }
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    .footer-links a {
+      color: #eee;
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      color: #faa728;
+    }
+    .social img {
+      width: 31px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .footer-copy {
+      border-top: 1px solid #266d54;
+      text-align: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      font-size: 15px;
+      color: #aaa;
+    }
+    input[type="email"], input[type="text"] {
+      padding: 7px 10px;
+      border-radius: 3px;
+      border: none;
+      margin-right: 8px;
+      width: 230px;
+    }
+    button {
+      background: #029665;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      padding: 8px 15px;
+    }
+    @media (max-width: 900px) {
+      .header-row, .hero-content, .footer-links, .services {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+      }
+      .header-row {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <div class="logo">🌿 आयुरसूत्र</div>
+      <form id="search-form">
+        <select id="therapy-select" required>
+          <option value="" disabled selected>थेरापी चुनें और संक्षिप्त विवरण देखें</option>
+          <option value="panchkarma">पंचकर्म (शरीर शुद्धि)</option>
+          <option value="abhyanga">अभ्यंग (तेल से मालिश)</option>
+          <option value="shirodhara">शिरोधारा (मस्तक पर तेल की धारा)</option>
+          <option value="basti">बस्ति (हर्बल एनीमा)</option>
+          <option value="nasya">नस्य (नाक का उपचार)</option>
+        </select>
+        <button onclick="showPage('ayursutra3')" class="search-btn">↻</button>
+      </form>
+      <div class="auth-buttons">
+        <a href="login.html">लॉगिन 👨🏻‍💼</a>
+      </div>
+    </div>
+  </header>
+  <nav>
+    <a href="doctor.html">डॉक्टर</a>
+    <a href="#">सेवाएं</a>
+    <a href="#">रोगी संसाधन</a>
+    <a href="#">गैलरी</a>
+    <a href="#">संपर्क करें</a>
+  </nav>
+
+  <section id="search-result"></section>
+
+  <section class="hero">
+    <div class="hero-content">
+      <img src="https://5.imimg.com/data5/AS/UJ/GLADMIN-54581811/shirodhara-therapy-service-500x500.png" alt="आयुर्वेदा उपचार" />
+      <div class="hero-text">
+        <h1>स्वास्थ्य लाभ के लिए तैयार हो जाएं</h1>
+        <p>आयुर्वेद - यह प्रकृति है जो चिकित्सा करती है। प्राकृतिक जड़ी-बूटियाँ, तेल और विशेष रूप से तैयार प्राकृतिक औषधियाँ रोगों के उपचार और शरीर के पुनरुज्जीवन में प्रयोग की जाती हैं। आयुर्वेद प्रतिरक्षण प्रणाली को मजबूत करता है और रोगों को रोकता है।</p>
+      </div>
+      <img
+        src="https://deepayurveda.com/wp-content/uploads/2025/07/types-of-panchakarma.jpg"
+        alt="जड़ी-बूटियाँ"
+        class="herbs-img"
+      />
+    </div>
+  </section>
+
+  <section class="quote-section">
+    <blockquote>
+      जीवन की लंबाई केवल जीवित रहने का समय नहीं है। यह इस बारे में है कि एक व्यक्ति अपने कर्तव्यों का पालन कैसे करता है, धन अर्जित करता है और सबसे महत्वपूर्ण, मन, शरीर और आत्मा के सामंजस्य के साथ कैसे जीता है। जो व्यक्ति मानसिक, शारीरिक और आध्यात्मिक स्वास्थ्य के साथ ऐसा जीवन चाहता है उसे आयुर्वेद के सिद्धांतों का सम्मानपूर्वक पालन करना चाहिए।
+    </blockquote>
+    <button class="appointment-btn" onclick="alert('अपॉइंटमेंट बुक करने के लिए लॉगिन/साइनअप करें')">अपॉइंटमेंट बुक करें</button>
+  </section>
+
+  <section class="services">
+    <div class="service-card">
+      <img
+        src="https://img.freepik.com/free-photo/closeup-man-getting-back-massage-with-detox-herbal-balls-health-spa_637285-2249.jpg"
+        alt="उपचार"
+      />
+      <h3>उपचार</h3>
+      <p>
+        आयुर्वेदिक उपचार जड़ी-बूटियों, आहार और जीवनशैली में समायोजन का उपयोग करके संतुलन बहाल करते हैं, विषाक्त पदार्थों को निकालते हैं और समग्र कल्याण को बढ़ावा देते हैं।
+      </p>
+      <button onclick="showPage('treatment.html')">जाँचें</button>
+    </div>
+    <div class="service-card">
+      <img src="https://www.rasayucancerclinic.com/wp-content/uploads/2020/12/nasal-therapy-rasayucancerclinic.jpg" alt="पंचकर्म" />
+      <h3>पंचकर्म</h3>
+      <p>
+        पंचकर्म शरीर को डिटॉक्सिफाई करने, दोषों का संतुलन बहाल करने और समग्र स्वास्थ्य और पुनरुज्जीवन को बढ़ावा देने के लिए एक आयुर्वेदिक थेरेपी है।
+      </p>
+      <button>जाँचें</button>
+    </div>
+    <div class="service-card">
+      <img src="https://samwarthika.com/articles/wp-content/uploads/2023/09/Kundan-ayurveda-edited.jpg" alt="आयुर्वेद मसाले" />
+      <h3>आयुर्वेद मसाले</h3>
+      <p>
+        आयुर्वेद मसाला चिकित्सा में अदरक और हल्दी जैसे तापन बढ़ाने वाले मसालों का उपयोग पाचन सुधरने, डिटॉक्सीफाई करने और शरीर की ऊर्जा को संतुलित करने के लिए किया जाता है।
+      </p>
+      <button>जाँचें</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <div>
+        <h4>साइट मैप</h4>
+        <ul>
+          <li><a href="#">डॉक्टर</a></li>
+          <li><a href="#">सेवाएं</a></li>
+          <li><a href="#">रोगी संसाधन</a></li>
+          <li><a href="#">गैलरी</a></li>
+          <li><a href="#">संपर्क करें</a></li>
+        </ul>
+      </div>
+      <div></div>
+      <div>
+        <h4>संपर्क करें</h4>
+        <p>
+          SISTEC गांधी नगर<br />
+          भोपाल – 500 019<br />
+          मध्य प्रदेश, भारत<br />
+          फोन: ०४० ६७१९-९९९९
+        </p>
+        <div class="social">
+          <a href="#"><img src="https://static.vecteezy.com/system/resources/previews/021/495/985/non_2x/facebook-social-media-logo-icon-free-png.png" alt="फ़ेसबुक" /></a>
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/226/226235.png" alt="ट्विटर" /></a>
+          <a href="#"><img src="https://img.freepik.com/free-vector/instagram-logo_1199-122.jpg?semt=ais_incoming&w=740&q=80" alt="इंस्टाग्राम" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copy">© 2015 Infocsur. सर्वाधिकार सुरक्षित</div>
+  </footer>
+
+  <script>
+    const therapyInfo = {
+      panchkarma:
+        "पंचकर्म आयुर्वेदिक उपचारों में एक महत्वपूर्ण प्रक्रिया है, जिसमें शरीर और मन को शुद्ध और पुनर्जीवित करने के लिए पाँच चरण शामिल होते हैं।",
+      abhyanga:
+        "अभ्यंग: गर्म तेल के साथ संपूर्ण शरीर की मालिश, जो सबसे लोकप्रिय आयुर्वेदिक मालिश माना जाता है।",
+      shirodhara:
+        "शिरोधारा: एक चिकित्सा जिसमें औषधीय तेल या काढ़ा लगातार मस्तक पर बहाया जाता है, जो विश्राम और तनाव से राहत प्रदान करता है।",
+      basti:
+        "बस्ति: क्लींजर के रूप में एनीमा, विशेष रूप से वात से संबंधित समस्याओं के लिए उपयोगी।",
+      nasya:
+        "नस्य: नाक में औषधीय तेल या द्रवों का सेवन।"
+    };
+
+
+    const select = document.getElementById("therapy-select");
+    const resultDiv = document.getElementById("search-result");
+
+
+    select.addEventListener("change", function () {
+      const selected = select.value;
+      if (selected && therapyInfo[selected]) {
+        resultDiv.textContent = therapyInfo[selected];
+        resultDiv.style.display = "block";
+      } else {
+        resultDiv.textContent = "कृपया ड्रॉपडाउन से एक थेरेपी चुनें।";
+        resultDiv.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

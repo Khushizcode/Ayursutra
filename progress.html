@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ayurvedic Panchakarma Dashboard</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      background-image: url('https://img.freepik.com/premium-photo/ayurveda-india-symbol-indian-background-theme_1279562-5309.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: rgba(46, 125, 50, 0.95);
+      color: white;
+      padding: 20px;
+      height: 100vh;
+    }
+
+    .main {
+      flex-grow: 1;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.9);
+      border-left: 1px solid #ccc;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    .dropdown {
+      margin-bottom: 20px;
+    }
+
+    .progress-container {
+      background: #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 25px;
+      margin-bottom: 20px;
+      width: 60%;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background-color: #4caf50;
+      text-align: center;
+      color: white;
+      line-height: 25px;
+      transition: width 0.5s;
+    }
+
+    canvas {
+      background: white;
+      border: 1px solid #ccc;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 40%;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid #bbb;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #c8e6c9;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>🌿 Ayursutra</h2>
+    <p>Customer Progress</p>
+  </div>
+
+  <div class="main">
+    <h1>Customer Treatment Progress</h1>
+
+    <div class="dropdown">
+      <label for="customer">Select Therapy: </label>
+      <select id="customer" onchange="updateDashboard()">
+        <option value="panchkarma">panchkarma</option>
+        <option value="abhyanga">abhyanga</option>
+        <option value="shirodhara">shirodhara</option>
+         <option value="basti">basti</option>
+          <option value="nasya">nasya</option>
+      </select>
+    </div>
+
+    <div class="progress-container">
+      <div id="progressBar" class="progress-bar">0%</div>
+    </div>
+
+    <canvas id="progressChart" width="600" height="300"></canvas>
+
+    <h3>Session-wise Progress</h3>
+    <table id="progressTable">
+      <thead>
+        <tr>
+          <th>Session</th>
+          <th>Progress (%)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    // Mock progress data for each customer
+    const progressData = {
+      panchkarma: {
+        progress: 80,
+        history: [20, 40, 60, 80, 80]
+      },
+      abhyanga: {
+        progress: 60,
+        history: [10, 30, 45, 60, 60]
+      },
+      shirodhara: {
+        progress: 100,
+        history: [20, 50, 70, 90, 100]
+      },
+       basti: {
+        progress: 80,
+        history: [20, 40, 60, 80, 80]
+      },
+       nasya: {
+        progress: 80,
+        history: [20, 40, 60, 80, 80]
+      }
+   
+   
+    };
+
+    const labels = ['Session 1', 'Session 2', 'Session 3', 'Session 4', 'Session 5'];
+
+    const ctx = document.getElementById('progressChart').getContext('2d');
+    let chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Progress (%)',
+          data: [],
+          fill: false,
+          borderColor: '#388e3c',
+          tension: 0.2
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            suggestedMin: 0,
+            suggestedMax: 100
+          }
+        }
+      }
+    });
+
+    function updateDashboard() {
+      const selected = document.getElementById('customer').value;
+      const data = progressData[selected];
+
+      if (!data) return;
+
+      // Update Progress Bar
+      const progressBar = document.getElementById('progressBar');
+      progressBar.style.width = data.progress + '%';
+      progressBar.textContent = data.progress + '%';
+
+      // Update Chart
+      chart.data.datasets[0].data = data.history;
+      chart.update();
+
+      // Update Table
+      const tbody = document.querySelector('#progressTable tbody');
+      tbody.innerHTML = '';
+      data.history.forEach((value, index) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>Session ${index + 1}</td>
+          <td>${value}%</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Initial load
+    updateDashboard();
+  </script>
+
+</body>
+</html>

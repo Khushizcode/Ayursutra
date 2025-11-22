@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ayursutra Therapist Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('https://img.freepik.com/premium-photo/ayurveda-india-symbol-indian-background-theme_1279562-5309.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      background-size: cover;
+      min-height: 100vh;
+    }
+    .overlay {
+      min-height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .header-main {
+      width: 100%;
+      height: 5vh;
+      background: #278a4f;
+      color: #fff;
+      padding: 20px 0 26px 0;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-align: center;
+      border-bottom: 2px solid #f5e6c4;
+      position: relative;
+    }
+    .profile-main {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 860px;
+      box-shadow: 0 5px 34px #dacba320;
+      margin: 50px auto 58px auto;
+      background: #fffbe9a2;
+      border-radius: 21px;
+    }
+    .profile-left {
+      flex: 0 0 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 44px 0 44px 0;
+    }
+    .profile-left img {
+      width: 126px;
+      height: 126px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #fff7ee;
+      background: #fff7ee;
+      margin-bottom: 17px;
+      margin-left: 15px;
+      box-shadow: 0 2px 14px #278a4f21;
+    }
+    .connect-btn, .edit-btn, .save-btn {
+      background: #27b461;
+      color: white;
+      border-radius: 7px;
+      border: none;
+      font-size: 1rem;
+      padding: 11px 27px;
+      width: 10vw;
+      margin-top: 26px;
+      margin-left: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.12s;
+      box-shadow: 0 2px 12px #1b273433;
+    }
+    .connect-btn:hover, .edit-btn:hover, .save-btn:hover { background: #1e7935; }
+    .profile-right {
+      flex: 1;
+      padding: 44px 48px 38px 39px;
+      display: flex;
+      flex-direction: column;
+      min-width: 220px;
+    }
+    .profile-right .name-title,
+    .profile-right .subtitle,
+    .profile-right .row strong,
+    .profile-right .row span,
+    .profile-right .bio strong,
+    .profile-right .bio span {
+      color: #229940;
+    }
+    .profile-right .name-title {
+      font-size: 1.54rem;
+      font-weight: 700;
+      margin-bottom: 11px;
+      color: #229940;
+    }
+    .profile-right .subtitle {
+      font-size: 1.14rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #388e3c;
+    }
+    .profile-right .row {
+      font-size: 1.01rem;
+      margin: 8px 0;
+      color: #434b1a;
+    }
+    .profile-right .row strong {
+      display: inline-block;
+      min-width: 120px;
+      font-weight: 700;
+      color: #157a48;
+    }
+    .profile-right .row span, .profile-right .bio span {
+      color: #184f36;
+    }
+    .profile-right .bio {
+      margin: 21px 0 10px 0;
+      font-size: 1.10rem;
+      line-height: 1.60;
+      background: #f6f0dc;
+      padding: 16px 18px;
+      border-radius: 9px;
+      color: #184f36;
+    }
+    input[type="text"], textarea {
+      font-size: 1rem;
+      padding: 6px 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: 100%;
+      box-sizing: border-box;
+      color: #184f36;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      resize: vertical;
+    }
+    textarea {
+      min-height: 70px;
+    }
+    @media (max-width:960px) {
+      .profile-main { flex-direction: column; align-items: center;}
+      .profile-left, .profile-right { width: 100%; padding-left: 0; }
+    }
+    @media (max-width:400px) {
+      .profile-main { padding: 0 2vw; margin: 3vw auto 0 auto;}
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="header-main">
+      🌿 Ayursutra Therapist
+    </div>
+    <div class="profile-main">
+      <div class="profile-left">
+        <img src="https://randomuser.me/api/portraits/men/43.jpg" alt="Therapist Photo" id="profile-photo">
+        <button class="connect-btn" onclick="alert('Profile shared securely!')">Share Profile</button>
+        <button class="edit-btn" onclick="enableEdit()">Edit Profile</button>
+        <button class="save-btn" onclick="saveProfile()" style="display:none;">Save Profile</button>
+      </div>
+      <div class="profile-right" id="profile-right">
+        <div class="row"><strong>Name:</strong> <span id="name">Dr. Vijay Menon</span></div>
+        <div class="row"><strong>Title:</strong> <span id="title">Lead Ayurvedic Therapist</span></div>
+        <div class="row"><strong>Location:</strong> <span id="location">Mumbai, India</span></div>
+        <div class="row"><strong>Experience:</strong> <span id="experience">15+ years</span></div>
+        <div class="row"><strong>Education:</strong> <span id="education">BAMS, PG Diploma in Wellness</span></div>
+        <div class="row"><strong>Email:</strong> <span id="email">vijay.menon@ayursutra.in</span></div>
+        <div class="row"><strong>Phone:</strong> <span id="phone">+91-9876543210</span></div>
+        <div class="row"><strong>Languages:</strong> <span id="languages">English, Hindi, Marathi, Malayalam</span></div>
+        <div class="row"><strong>Specialty:</strong> <span id="specialty">Panchakarma, Stress, Holistic Healing</span></div>
+        <div class="bio"><strong>About:</strong> <span id="about">Dr. Menon blends ayurvedic heritage with modern science, helping 900+ patients achieve holistic well-being and active lifestyles.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function enableEdit() {
+      const fields = ['name', 'title', 'location', 'experience', 'education', 'email', 'phone', 'languages', 'specialty', 'about'];
+      fields.forEach(id => {
+        const span = document.getElementById(id);
+        const input = document.createElement(id === 'about' ? 'textarea' : 'input');
+        input.type = 'text';
+        input.value = span.textContent;
+        input.id = id + '-input';
+        input.style.marginTop = '4px';
+        input.style.fontSize = '1rem';
+        span.parentNode.replaceChild(input, span);
+      });
+      document.querySelector('.edit-btn').style.display = 'none';
+      document.querySelector('.save-btn').style.display = 'inline-block';
+    }
+
+    function saveProfile() {
+      const fields = ['name', 'title', 'location', 'experience', 'education', 'email', 'phone', 'languages', 'specialty', 'about'];
+      fields.forEach(id => {
+        const input = document.getElementById(id + '-input');
+        const span = document.createElement('span');
+        span.id = id;
+        span.textContent = input.value;
+        input.parentNode.replaceChild(span, input);
+      });
+      document.querySelector('.edit-btn').style.display = 'inline-block';
+      document.querySelector('.save-btn').style.display = 'none';
+      alert('Profile saved successfully!');
+    }
+
+  </script>
+</body>
+</html>

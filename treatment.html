@@ -1,0 +1,47 @@
+<!-- Internal hidden page for Treatment -->
+<div id="treatmentPage" style="display:none; padding:20px; background:#f9f9f9; border-radius:12px; margin-top:20px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+  <h2 style="color:#0b8a57;">Ayurvedic Treatment</h2>
+  <p>
+    Ayurvedic treatments aim to restore balance in the body using natural herbs, oils, diet plans,
+    yoga, and detox methods. The focus is on eliminating toxins, strengthening immunity,
+    and improving overall well-being.
+  </p>
+
+  <h3>✨ How it Works</h3>
+  <ul>
+    <li>🩺 <b>Diagnosis:</b> Checking body constitution (doshas) — Vata, Pitta, Kapha.</li>
+    <li>🌿 <b>Herbs & Oils:</b> Natural remedies to heal and detoxify the body.</li>
+    <li>🍴 <b>Diet & Lifestyle:</b> Personalized plans for balance & energy.</li>
+    <li>🧘 <b>Therapies:</b> Massage, steam, yoga, meditation for holistic healing.</li>
+  </ul>
+
+  <h3>🩹 Diseases that Ayurveda helps with</h3>
+  <ul>
+    <li>Digestive issues (acidity, constipation, IBS)</li>
+    <li>Joint pain & arthritis</li>
+    <li>Skin diseases (eczema, psoriasis)</li>
+    <li>Stress, anxiety & sleep problems</li>
+    <li>Respiratory issues (asthma, sinus, cough)</li>
+    <li>Metabolic issues (diabetes support, weight management)</li>
+  </ul>
+
+  <!-- Back button -->
+  <button onclick="closeTreatment()" style="margin-top:15px; padding:8px 16px; background:#0b8a57; color:white; border:none; border-radius:6px; cursor:pointer;">
+    ← Back
+  </button>
+</div>
+
+<script>
+  function openTreatment(){
+    // Hide main content if you want (optional)
+    document.getElementById("mainCards").style.display = "none";
+    // Show treatment page
+    document.getElementById("treatmentPage").style.display = "block";
+  }
+  function closeTreatment(){
+    // Hide treatment page
+    document.getElementById("treatmentPage").style.display = "none";
+    // Show main content again
+    document.getElementById("mainCards").style.display = "block";
+  }
+</script>

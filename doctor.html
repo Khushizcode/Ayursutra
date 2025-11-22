@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Doctors / Therapists</title>
+  <style>
+    html {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04), rgba(255,255,255,0.07)),
+        url('https://img.freepik.com/premium-photo/ayurveda-india-background_1279562-8294.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #252a29;
+      background: transparent;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      grid-template-rows: 56px 1fr 58px;
+      grid-template-areas:
+        "header header"
+        "nav content"
+        "footer footer";
+      min-height: 100vh;
+      background: rgba(255,255,255,0.48);
+      box-sizing: border-box;
+    }
+    header {
+      grid-area: header;
+      background: linear-gradient(90deg, #228B22, #2e9e2e);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      position: relative;
+      height: 54px;
+      box-shadow: 0 1px 7px #163b1644;
+      padding: 0 14px;
+    }
+    .back-button {
+      position: absolute;
+      top: 50%;
+      right: 18px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      width: 22px;
+      height: 22px;
+      background: transparent;
+      border: none;
+      fill: #fff;
+      transition: fill 0.16s;
+    }
+    .back-button:hover {
+      fill: #b2ddb2;
+    }
+    nav {
+      grid-area: nav;
+      background: rgba(181, 216, 171, 0.73);
+      padding: 18px 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-right: 2px solid #d9f9c5;
+      font-size: 1.04rem;
+      height: 150vh;
+      overflow-y: auto;
+    }
+    nav .nav-title {
+      font-size: 1.13rem;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #1d771d;
+      padding-left: 24px;
+    }
+    nav .therapy-link {
+      color: #186b28;
+      padding: 7px 24px;
+      background: rgba(255,255,255,0.32);
+      border-radius: 4px;
+      font-weight: 500;
+      transition: background 0.12s;
+      width: 120px;
+      display: block;
+    }
+    nav .therapy-link:hover {
+      background: #ddf6c0;
+    }
+    main {
+      grid-area: content;
+      background: transparent;
+      padding: 16px 20px 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .doctor-card {
+      background: #f5fff5;
+      border-radius: 14px;
+      border: 2px solid #e0eee0;
+      box-shadow: 0 2px 8px #17925b0f;
+      padding: 18px 22px;
+      min-height: 110px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+    .doctor-details {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+    }
+    .doctor-card img {
+      width: 120px;
+      height: 150px;
+      border-radius: 8px;
+      border: 1.2px solid #3bb071;
+      background: #fffefa;
+      object-fit: cover;
+      box-shadow: 0 1px 6px #d7eed744;
+      margin-right: 1vw;
+    }
+    .doctor-info {
+      min-width: 140px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .doctor-name {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #145c35;
+      margin-bottom: 2px;
+    }
+    .degree {
+      color: #16784a;
+      font-weight: 600;
+      font-size: 0.97rem;
+      margin-bottom: 1px;
+    }
+    .doctor-meta,
+    .doctor-cost {
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+      color: #2a402a;
+      font-weight: 500;
+    }
+    .doctor-cost {
+      color: #126012;
+    }
+    .specializations {
+      color: #267967;
+      font-size: 0.93rem;
+      font-style: italic;
+    }
+    .doctor-contact {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      min-width: 120px;
+    }
+    .contact-btn, .see-more-btn {
+      background: #2e9e2e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      width: 11vw;
+      padding: 8px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0.5px 4px #1fa05833;
+      margin-top: 2px;
+      transition: background 0.14s;
+    }
+    .contact-btn:hover, .see-more-btn:hover {
+      background: #196619;
+    }
+    footer {
+      grid-area: footer;
+      background: linear-gradient(90deg, #228B22 30%, #2e9e2e 65%);
+      color: #fff;
+      font-size: 1.07rem;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-top: 2px solid #ddffd2;
+      box-shadow: 0 -2px 7px #185c1844;
+    }
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; grid-template-rows: 54px auto 1fr 52px;}
+      nav { flex-direction: row; flex-wrap: wrap; padding: 10px 0 4px 0; height: auto;}
+      main { padding: 7px 2px 0 2px; gap: 8px;}
+      .doctor-card { flex-direction: column; padding: 10px 8px; gap: 8px;}
+      .doctor-details { gap: 9px;}
+      .doctor-contact { flex-direction: row; min-width: unset; gap: 8px;}
+      .back-button { top: 50%; right: 7px; width: 18px; height: 18px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      Doctors / Therapists
+      <button class="back-button" aria-label="Go back" title="Go back" onclick="window.history.back();">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+    </header>
+    <nav>
+      <div class="nav-title">Therapies</div>
+      <a class="therapy-link" href="#">Panchkarma</a>
+      <a class="therapy-link" href="#">Abhyanga</a>
+      <a class="therapy-link" href="#">Shirodhara</a>
+      <a class="therapy-link" href="#">Basti</a>
+      <a class="therapy-link" href="#">Nasya</a>
+      <a class="therapy-link" href="#">Udvartana</a>
+      <a class="therapy-link" href="#">Pizhichil</a>
+    </nav>
+    <main>
+      <div class="doctor-card">
+        <div class="doctor-details">
+          <img src="https://randomuser.me/api/portraits/men/31.jpg" alt="Dr. Arjun Patel" />
+          <div class="doctor-info">
+            <div class="doctor-name">Dr. Arjun Patel</div>
+            <div class="degree">BAMS, MD (Ayurveda)</div>
+            <div class="doctor-meta"><b>Experience:</b> 16 years</div>
+            <div class="doctor-meta"><b>Affiliations:</b> Ayurveda Council of India</div>
+            <div class="doctor-cost"><b>Cost:</b> ₹1000 per session</div>
+            <div class="specializations">Panchkarma, Detox Therapies, Joint Disorders</div>
+          </div>
+        </div>
+        <div class="doctor-contact">
+          <button class="see-more-btn" onclick="alert('More information about Dr. Arjun Patel');">See More</button>
+          <button class="contact-btn" onclick="alert('Contact Dr. Arjun Patel');">Contact</button>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-details">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dr. Meera Kulkarni" />
+          <div class="doctor-info">
+            <div class="doctor-name">Dr. Meera Kulkarni</div>
+            <div class="degree">BAMS, PG Diploma (Therapy)</div>
+            <div class="doctor-meta"><b>Experience:</b> 10 years</div>
+            <div class="doctor-meta"><b>Affiliations:</b> Maharashtra Therapy Association</div>
+            <div class="doctor-cost"><b>Cost:</b> ₹800 per session</div>
+            <div class="specializations">Abhyanga, Stress Management, Nasya</div>
+          </div>
+        </div>
+        <div class="doctor-contact">
+          <button class="see-more-btn" onclick="alert('More information about Dr. Meera Kulkarni');">See More</button>
+          <button class="contact-btn" onclick="alert('Contact Dr. Meera Kulkarni');">Contact</button>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-details">
+          <img src="https://randomuser.me/api/portraits/men/56.jpg" alt="Dr. Sandeep Rathi" />
+          <div class="doctor-info">
+            <div class="doctor-name">Dr. Sandeep Rathi</div>
+            <div class="degree">BAMS</div>
+            <div class="doctor-meta"><b>Experience:</b> 7 years</div>
+            <div class="doctor-meta"><b>Affiliations:</b> Indian Medical Council</div>
+            <div class="doctor-cost"><b>Cost:</b> ₹650 per session</div>
+            <div class="specializations">Shirodhara, Massage, Pizhichil</div>
+          </div>
+        </div>
+        <div class="doctor-contact">
+          <button class="see-more-btn" onclick="alert('More information about Dr. Sandeep Rathi');">See More</button>
+          <button class="contact-btn" onclick="alert('Contact Dr. Sandeep Rathi');">Contact</button>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-details">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Dr. Shilpa Nair" />
+          <div class="doctor-info">
+            <div class="doctor-name">Dr. Shilpa Nair</div>
+            <div class="degree">BAMS, PG Diploma (Yoga)</div>
+            <div class="doctor-meta"><b>Experience:</b> 12 years</div>
+            <div class="doctor-meta"><b>Affiliations:</b> Kerala Ayurveda Samiti</div>
+            <div class="doctor-cost"><b>Cost:</b> ₹900 per session</div>
+            <div class="specializations">Basti, Herbal Therapies, Udvartana</div>
+          </div>
+        </div>
+        <div class="doctor-contact">
+          <button class="see-more-btn" onclick="alert('More information about Dr. Shilpa Nair');">See More</button>
+          <button class="contact-btn" onclick="alert('Contact Dr. Shilpa Nair');">Contact</button>
+        </div>
+      </div>
+    </main>
+    <footer>
+      &copy; 2025 Ayursutra. All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>

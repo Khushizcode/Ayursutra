@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Ayuryajna Office Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body,
+    html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(rgba(255, 255, 255, 0.623), rgba(255, 255, 255, 0.623)),
+        url('https://img.freepik.com/premium-photo/ayurveda-india-background_1279562-8294.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #184f36;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background-color: #278a4fcc;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      gap: 20px;
+    }
+
+    .nav-left {
+      flex: 0 0 auto;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      font-size: 1.2rem;
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex: 1 1 auto;
+    }
+
+    .nav-center button {
+      background: #1e7935;
+      border: none;
+      padding: 8px 20px;
+      font-weight: 600;
+      border-radius: 7px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.25s;
+      font-size: 1rem;
+    }
+
+    .nav-center button:hover {
+      background: rgba(34, 139, 34, 0.4);
+    }
+
+    .nav-right {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-right button {
+      background: #1e7935;
+      border: none;
+      padding: 8px 20px;
+      font-weight: 600;
+      border-radius: 7px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.25s;
+      font-size: 1rem;
+    }
+
+    .nav-right button:hover {
+      background-color: #166222;
+    }
+
+    .bell-icon {
+      font-size: 1.6rem;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s;
+    }
+
+    .bell-icon:hover,
+    .bell-icon:focus {
+      color: #b0d99b;
+      outline: none;
+    }
+
+
+    .main-content {
+      max-width: 960px;
+      margin: 24px auto 40px auto;
+      padding: 0 16px;
+      background: #e8f7edcc;
+      border-radius: 14px;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .office-tabs {
+      display: flex;
+      gap: 13px;
+      border-bottom: 2px solid #c7e7d1;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .office-tab-btn {
+      background: #e6fbe3;
+      border: none;
+      border-radius: 9px 9px 0 0;
+      color: #229940;
+      font-weight: 600;
+      font-size: 1.07rem;
+      padding: 12px 28px;
+      cursor: pointer;
+      margin-bottom: -2px;
+      transition: background 0.19s;
+      flex-grow: 1;
+      text-align: center;
+      min-width: 160px;
+    }
+
+    .office-tab-btn.active {
+      background: #278a4f;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .office-section-panel {
+      display: none;
+      animation: fadein 0.35s;
+      right: 40vw;
+    }
+
+    .office-section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadein {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Sections styling */
+    .booking-requests-list,
+    .therapy-schedule-list,
+    .room-panel-list,
+    .message-form,
+    .message-log {
+      background: #e8f7ed;
+      border-radius: 10px;
+      box-shadow: 0 1px 14px #c3ded5;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+    }
+
+    .booking-item,
+    .schedule-item,
+    .room-item {
+      padding: 9px 0;
+      border-bottom: 1px solid #b7eacc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .booking-item:last-child,
+    .schedule-item:last-child,
+    .room-item:last-child {
+      border-bottom: none;
+    }
+
+    .booking-accept-btn {
+      background: #1e7935;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.98rem;
+      padding: 7px 18px;
+      cursor: pointer;
+      margin-left: 12px;
+      flex-shrink: 0;
+      order: 2;
+    }
+
+    .booking-accept-btn:hover {
+      background: #166222;
+    }
+
+    .room-status-available {
+      color: #139c38;
+      font-weight: 700
+    }
+
+    .room-status-unavailable {
+      color: #ac2b2b;
+      font-weight: 700
+    }
+
+    .message-form textarea {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 6px;
+      border: 1.5px solid #229940;
+      margin-bottom: 11px;
+      font-size: 1rem;
+      padding: 8px;
+      resize: vertical;
+    }
+
+    .message-form select {
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      border: 1.5px solid #229940;
+      background: #e2f6e0;
+      width: 100%;
+    }
+
+    .message-form button {
+      background: #229940;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.02rem;
+      padding: 10px 23px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .message-form button:hover {
+      background: #166222;
+    }
+
+    ul {
+      padding-left: 18px;
+    }
+
+    .doctor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+
+    .doctor-card {
+      background: #f0f8f0;
+      border-radius: 12px;
+      padding: 16px 22px;
+      box-shadow: 0 0 10px rgba(34, 139, 34, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .doctor-info {
+      max-width: 75%;
+    }
+
+    .doctor-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1e5a29;
+      margin-bottom: 6px;
+    }
+
+    .doctor-specialization,
+    .doctor-experience {
+      margin: 3px 0;
+      color: #2f6b32;
+    }
+
+    .contact-btn {
+      background: #1e7935;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 0.25s;
+      flex-shrink: 0;
+    }
+
+    .contact-btn:hover {
+      background: #166222;
+    }
+
+    @media (max-width: 720px) {
+      .office-tabs {
+        flex-direction: column;
+      }
+
+      .office-tab-btn {
+        width: 100%;
+        margin-bottom: 8px;
+      }
+
+      .booking-item,
+      .schedule-item,
+      .room-item,
+      .doctor-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .booking-accept-btn {
+        margin-left: 0;
+        margin-top: 10px;
+        order: 0;
+      }
+
+      .doctor-info {
+        max-width: 100%;
+        margin-bottom: 10px;
+      }
+
+      .contact-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-left"><span class="beneficiary-label">OFFICE</span></div>
+      <div class="nav-center">
+        <button onclick="showOfficeTab('booking')">New Booking Requests</button>
+        <button onclick="showOfficeTab('schedule')">Therapy Schedule Overview</button>
+        <button onclick="showOfficeTab('room')">Room Availability Panel</button>
+        <button onclick="showOfficeTab('messages')">Send Message</button>
+      </div>
+      <div class="nav-right">
+        <button onclick="window.location.href='progressoffice.html'">Progress</button>
+        <div class="bell-icon" title="Reminders" tabindex="0" role="button" aria-label="View Reminders">🔔</div>
+      </div>
+    </nav>
+  </header>
+  <main class="main-content">
+
+    <div class="office-tabs" style="display:none">
+    </div>
+
+    <section id="office-booking" class="office-section-panel active">
+      <div class="booking-requests-list">
+        <h3>New Booking Requests</h3>
+        <div class="booking-item">
+          Sunita Sharma requests Panchkarma on 25th Sep, 10:00 AM
+          <button class="booking-accept-btn" onclick="acceptBooking(this)">Accept</button>
+        </div>
+        <div class="booking-item">
+          Rahul Gupta requests Abhyanga on 25th Sep, 11:30 AM
+          <button class="booking-accept-btn" onclick="acceptBooking(this)">Accept</button>
+        </div>
+        <div class="booking-item">
+          Priya Ghosh requests Shirodhara on 25th Sep, 2:00 PM
+          <button class="booking-accept-btn" onclick="acceptBooking(this)">Accept</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="office-schedule" class="office-section-panel">
+      <div class="therapy-schedule-list">
+        <h3>Therapy Schedule Overview</h3>
+        <div class="schedule-item">10:00 AM, Panchkarma: Sunita Sharma (Therapist: Dr. S. Kumar, Room 3)</div>
+        <div class="schedule-item">11:00 AM, Basti: R. Iyer (Therapist: Dr. K. Ramesh, Room 1)</div>
+        <div class="schedule-item">11:30 AM, Abhyanga: Rahul Gupta (Therapist: Dr. R. Singh, Room 2)</div>
+        <div class="schedule-item">2:00 PM, Shirodhara: Priya Ghosh (Therapist: Dr. V. Menon, Room 5)</div>
+      </div>
+    </section>
+
+    <section id="office-room" class="office-section-panel">
+      <div class="room-panel-list">
+        <h3>Room Availability Panel</h3>
+        <div class="room-item">Room 1: <span class="room-status-available">Available</span></div>
+        <div class="room-item">Room 2: <span class="room-status-unavailable">Occupied</span></div>
+        <div class="room-item">Room 3: <span class="room-status-available">Available</span></div>
+        <div class="room-item">Room 4: <span class="room-status-available">Available</span></div>
+        <div class="room-item">Room 5: <span class="room-status-unavailable">Occupied</span></div>
+      </div>
+    </section>
+
+    <section id="office-messages" class="office-section-panel">
+      <form class="message-form" onsubmit="sendMessage(event)">
+        <h3>Send Message to Users/Therapist</h3>
+        <select id="recipient" required>
+          <option value="" disabled selected>Choose recipient...</option>
+          <option value="Sunita Sharma">User: Sunita Sharma</option>
+          <option value="Rahul Gupta">User: Rahul Gupta</option>
+          <option value="Priya Ghosh">User: Priya Ghosh</option>
+          <option value="Dr. S. Kumar">Therapist: Dr. S. Kumar</option>
+          <option value="Dr. K. Ramesh">Therapist: Dr. K. Ramesh</option>
+          <option value="Dr. R. Singh">Therapist: Dr. R. Singh</option>
+          <option value="Dr. V. Menon">Therapist: Dr. V. Menon</option>
+        </select>
+        <textarea id="messageText" placeholder="Type your message..." required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <div class="message-log" id="messageLog"></div>
+    </section>
+
+    <section class="doctor-list-section">
+      <h2>Our Specialist Doctors</h2>
+      <div class="doctor-list" id="doctorList">
+        <!-- Doctor cards loaded by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Tabs logic for header buttons
+    function showOfficeTab(tab) {
+      document.querySelectorAll('.office-section-panel').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('office-' + tab);
+      if (target) {
+        target.classList.add('active');
+      }
+    }
+    // Accept booking demo
+    function acceptBooking(btn) {
+      btn.textContent = "Accepted ✔";
+      btn.disabled = true;
+      btn.style.background = "#69c751";
+    }
+    // Messaging logic
+    function sendMessage(e) {
+      e.preventDefault();
+      const recipient = document.getElementById("recipient").value;
+      const text = document.getElementById("messageText").value.trim();
+      const log = document.getElementById("messageLog");
+      if (!recipient || !text) {
+        alert("Select a recipient and type a message.");
+        return;
+      }
+      const entry = document.createElement("div");
+      entry.innerHTML = `<strong>Message to ${recipient}:</strong> ${text}`;
+      log.prepend(entry);
+      document.getElementById("messageText").value = "";
+      document.getElementById("recipient").selectedIndex = 0;
+    }
+    // Doctors data - multiple specialists
+    const doctors = [
+      {
+        name: "Dr. Sumit Kumar",
+        specialization: "Panchkarma & Detoxification Specialist",
+        experience: "15 years experience in Ayurveda therapies"
+      },
+      {
+        name: "Dr. Kavita Ramesh",
+        specialization: "Abhyanga & Herbal Oil Massages",
+        experience: "12 years working with holistic body treatments"
+      },
+      {
+        name: "Dr. Rohan Singh",
+        specialization: "Shirodhara & Stress Relief",
+        experience: "10 years focused on Ayurvedic mental health therapies"
+      },
+      {
+        name: "Dr. Vidya Menon",
+        specialization: "Nasya & Respiratory Therapies",
+        experience: "8 years specializing in head & neck purification techniques"
+      },
+      {
+        name: "Dr. Anjali Patel",
+        specialization: "Basti & Digestive Wellness",
+        experience: "14 years treating digestive disorders with herbal treatments"
+      }
+    ];
+    // Load doctor list with contact buttons
+    function loadDoctors() {
+      const container = document.getElementById("doctorList");
+      container.innerHTML = "";
+      doctors.forEach(({ name, specialization, experience }) => {
+        const card = document.createElement("div");
+        card.className = "doctor-card";
+        const info = document.createElement("div");
+        info.className = "doctor-info";
+        info.innerHTML = `<div class="doctor-name">${name}</div>
+                          <div class="doctor-specialization">${specialization}</div>
+                          <div class="doctor-experience">${experience}</div>`;
+        const contactBtn = document.createElement("button");
+        contactBtn.className = "contact-btn";
+        contactBtn.textContent = "Contact";
+        contactBtn.onclick = () => alert(`Contact request sent to ${name}`);
+        card.appendChild(info);
+        card.appendChild(contactBtn);
+        container.appendChild(card);
+      });
+    }
+    window.onload = () => {
+      loadDoctors();
+      showOfficeTab('booking');
+    };
+  </script>
+</body>
+
+</html>
